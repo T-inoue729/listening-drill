@@ -1,0 +1,5 @@
+const C='listen-drill-v10',F=["./", "index.html", "style.css", "data5.js", "data4.js", "data3.js", "w5.js", "w4.js", "w3.js", "data2.js", "x5.js", "x4.js", "x3.js", "x2.js", "data1.js", "y2b.js", "y2c.js", "y2d.js", "y2o.js", "data9.js", "y9b.js", "y9c.js", "y9d.js", "app.js", "manifest.webmanifest", "icon-32.png", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>Promise.allSettled(F.map(u=>c.add(u)))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+/* キャッシュ優先＋裏で更新（更新は次回の起動で反映） */
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.open(C).then(c=>c.match(e.request).then(hit=>{const net=fetch(e.request).then(r=>{if(r&&r.ok)c.put(e.request,r.clone());return r}).catch(()=>hit);return hit||net})))});
